@@ -1,0 +1,22 @@
+services:
+  weibo-live-recorder:
+    # 发布到 Docker Hub 后，将下方 image 改为你的镜像名，例如 yourname/weibo-live-autorecord:latest
+    image: weibo-live-autorecord:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: weibo-live-recorder
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TZ=Asia/Shanghai
+      - PORT=8080
+      - AUTO_START=true
+      # 可选：首次启动时预置监控 UID（多个用逗号分隔）
+      # - UIDS=5912106762,3976939758
+      # 可选：也可以直接通过环境变量传入 Cookie，否则在 Web 界面扫码登录即可
+      # - WEIBO_COOKIE=SUB=...; SUBP=...
+    volumes:
+      - ./data:/app/data
+      - ./recordings:/app/recordings
